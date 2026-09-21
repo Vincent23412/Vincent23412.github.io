@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
-import { awards, experiences, profile, projects, skills } from "./data";
+import { articles, awards, experiences, profile, projects, research, skills } from "./data";
 import profilePhoto from "./assets/photo.jpg";
 
 const navItems = [
   { id: "about", label: "About" },
   { id: "about-me", label: "About Me" },
+  { id: "articles", label: "Articles" },
   { id: "projects", label: "Projects" },
+  { id: "research", label: "Research" },
   { id: "skills", label: "Skills" },
   { id: "certifications", label: "Certifications" },
   { id: "experience", label: "Experience" },
@@ -86,10 +88,23 @@ function renderTimelineIcon(type: string) {
 function App() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [typedSubtitle, setTypedSubtitle] = useState("");
+  const [selectedArticleSlug, setSelectedArticleSlug] = useState<string | null>(null);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
   }, [theme]);
+
+  useEffect(() => {
+    const syncArticleFromQuery = () => {
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get("article");
+      setSelectedArticleSlug(slug);
+    };
+
+    syncArticleFromQuery();
+    window.addEventListener("popstate", syncArticleFromQuery);
+    return () => window.removeEventListener("popstate", syncArticleFromQuery);
+  }, []);
 
   useEffect(() => {
     const elements = document.querySelectorAll(".reveal");
@@ -114,6 +129,11 @@ function App() {
     []
   );
 
+  const selectedArticle = useMemo(
+    () => articles.find((article) => article.slug === selectedArticleSlug) ?? null,
+    [selectedArticleSlug]
+  );
+
   useEffect(() => {
     let index = 0;
     const interval = setInterval(() => {
@@ -125,6 +145,22 @@ function App() {
     }, 45);
     return () => clearInterval(interval);
   }, [fullSubtitle]);
+
+  const openArticle = (slug: string) => {
+    const params = new URLSearchParams(window.location.search);
+    params.set("article", slug);
+    const nextUrl = `${window.location.pathname}?${params.toString()}#articles`;
+    window.history.pushState({}, "", nextUrl);
+    setSelectedArticleSlug(slug);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const closeArticle = () => {
+    const nextUrl = `${window.location.pathname}#articles`;
+    window.history.pushState({}, "", nextUrl);
+    setSelectedArticleSlug(null);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   return (
     <div className="page">
@@ -167,23 +203,114 @@ function App() {
           </div>
           <div className="card-grid">
             <article className="card about-placeholder">
+              <p>{profile.summary}</p>
               <p>
-                I’m a master’s student in Computer Science at National Chengchi University, focused
-                on backend development and system architecture. I build end-to-end services with
-                Node.js/TypeScript (Express, Prisma) and have experience designing ETL pipelines.
+                My current research explores Kubernetes configuration reliability, particularly
+                cross-resource dependencies and delayed failure detection between configuration
+                validation and actual cluster state.
               </p>
               <p>
-                In recent projects and research, I’ve expanded into cloud infrastructure and
-                distributed systems, working with AWS, Docker, Kubernetes, and Linux, and building
-                scalable concurrent modules in Go. I previously interned at the AI startup
-                Futurenest, improving backend modules and internal tools.
+                I’m currently a Software R&amp;D Intern at Trend Micro, where I work on network-device
+                data collection and vulnerability identification workflows using SSH and SNMP,
+                Kubernetes integration testing, and Azure infrastructure-as-code.
               </p>
               <p>
-                I’m passionate about backend engineering, cloud architecture, and building reliable,
-                observable, and horizontally scalable systems.
+                Outside of work and research, I build distributed and cloud-native systems with Go,
+                Node.js, Kafka, Kubernetes, Terraform, and AWS. I’m particularly interested in
+                system reliability, failure handling, and scalable backend infrastructure.
               </p>
             </article>
           </div>
+        </section>
+
+        <section id="experience" className="section reveal">
+          <div className="section-head">
+            <h2>Experience</h2>
+          </div>
+          <div className="timeline-grid">
+            {experiences.map((item) => (
+              <article key={item.title} className="timeline-card">
+                <div className="timeline-date-col">{item.period}</div>
+                <div className="timeline-icon">{renderTimelineIcon(item.type)}</div>
+                <div className="timeline-content">
+                  <h3 className="timeline-title">{item.title}</h3>
+                  <p className="timeline-org">{item.org}</p>
+                  <div className="timeline-meta">
+                    <LocationIcon />
+                    <span>{item.location}</span>
+                  </div>
+                  <p className="timeline-summary">{item.summary}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="articles" className="section reveal">
+          <div className="section-head">
+            <h2>Articles</h2>
+            <p>A space for technical writing, notes, and project deep dives.</p>
+          </div>
+          {selectedArticle ? (
+            <article className="article-detail">
+              <button className="article-back" onClick={closeArticle}>
+                Back to articles
+              </button>
+              <div className="article-detail-meta">
+                <span>{selectedArticle.date}</span>
+              </div>
+              <h3>{selectedArticle.title}</h3>
+              <div className="tag-row">
+                {selectedArticle.tags.map((tag) => (
+                  <span key={tag} className="tag">
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+              <div className="article-detail-content">
+                {selectedArticle.content.map((section) => (
+                  <section key={section.heading} className="article-section">
+                    <h4>{section.heading}</h4>
+                    {section.paragraphs.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                  </section>
+                ))}
+              </div>
+            </article>
+          ) : articles.length > 0 ? (
+            <div className="article-grid">
+              {articles.map((article) => (
+                <button
+                  key={article.slug}
+                  className="article-card"
+                  type="button"
+                  onClick={() => openArticle(article.slug)}
+                >
+                  <div className="article-meta">
+                    <span>{article.date}</span>
+                    <span>Open article</span>
+                  </div>
+                  <div className="article-body">
+                    <h3>{article.title}</h3>
+                    <p>{article.description}</p>
+                    <div className="tag-row">
+                      {article.tags.map((tag) => (
+                        <span key={tag} className="tag">
+                          #{tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <article className="card article-empty">
+              <p>Articles will appear here once content is added.</p>
+              <p>You can send me the title, summary, date, tags, and link later.</p>
+            </article>
+          )}
         </section>
 
         <section id="projects" className="section reveal">
@@ -204,14 +331,34 @@ function App() {
                     ))}
                   </div>
                 </div>
-                <div className="card-links">
-                  <a href={project.githubUrl} target="_blank" rel="noreferrer">
-                    GitHub
-                  </a>
-                </div>
+                {project.githubUrl && (
+                  <div className="card-links">
+                    <a href={project.githubUrl} target="_blank" rel="noreferrer">
+                      GitHub
+                    </a>
+                  </div>
+                )}
               </article>
             ))}
           </div>
+        </section>
+
+        <section id="research" className="section reveal">
+          <div className="section-head">
+            <h2>Research</h2>
+            <p>Cloud-native reliability and failure detection.</p>
+          </div>
+          <article className="card research-card">
+            <h3>{research.title}</h3>
+            <p>{research.description}</p>
+            <div className="tag-row">
+              {research.tags.map((tag) => (
+                <span key={tag} className="tag">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </article>
         </section>
 
         <section id="skills" className="section reveal">
@@ -247,29 +394,6 @@ function App() {
                   <h3>{cert.name}</h3>
                 </div>
                 <p>{cert.detail}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section id="experience" className="section reveal">
-          <div className="section-head">
-            <h2>Experience</h2>
-          </div>
-          <div className="timeline-grid">
-            {experiences.map((item) => (
-              <article key={item.title} className="timeline-card">
-                <div className="timeline-date-col">{item.period}</div>
-                <div className="timeline-icon">{renderTimelineIcon(item.type)}</div>
-                <div className="timeline-content">
-                  <h3 className="timeline-title">{item.title}</h3>
-                  <p className="timeline-org">{item.org}</p>
-                  <div className="timeline-meta">
-                    <LocationIcon />
-                    <span>{item.location}</span>
-                  </div>
-                  <p className="timeline-summary">{item.summary}</p>
-                </div>
               </article>
             ))}
           </div>

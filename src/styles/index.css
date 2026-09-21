@@ -307,6 +307,117 @@ a {
   font-weight: 500;
 }
 
+.article-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.article-card {
+  appearance: none;
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  display: grid;
+  gap: 18px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+}
+
+.article-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.12);
+}
+
+.article-card:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 4px;
+}
+
+.article-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.article-body {
+  display: grid;
+  gap: 12px;
+}
+
+.article-body p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.article-detail {
+  max-width: 760px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+
+.article-back {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--accent-2);
+  padding: 10px 14px;
+  border-radius: 999px;
+  font: inherit;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+.article-detail-meta {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+}
+
+.article-detail h3 {
+  font-family: "Fraunces", serif;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  margin-bottom: 14px;
+}
+
+.article-detail-content {
+  display: grid;
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.article-section {
+  display: grid;
+  gap: 14px;
+}
+
+.article-section h4 {
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.article-detail-content p {
+  color: var(--muted);
+  line-height: 1.9;
+}
+
+.article-empty {
+  max-width: 640px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
