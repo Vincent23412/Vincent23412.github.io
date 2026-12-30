@@ -334,6 +334,7 @@ function App() {
               <article key={project.title} className="card">
                 <div>
                   <h3>{project.title}</h3>
+                  {project.period && <p className="project-period">{project.period}</p>}
                   <p>{project.description}</p>
                   <div className="tag-row">
                     {project.techStack.map((tech) => (
@@ -362,7 +363,10 @@ function App() {
           </div>
           <article className="card research-card">
             <h3>{research.title}</h3>
-            <p>{research.description}</p>
+            <div>
+              <p className="project-period">{research.period}</p>
+              <p>{research.description}</p>
+            </div>
             <div className="tag-row">
               {research.tags.map((tag) => (
                 <span key={tag} className="tag">

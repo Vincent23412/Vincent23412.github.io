@@ -23,20 +23,23 @@ type Article = {
 export const projects = [
   {
     title: "FlashService",
+    period: "Feb 2026 – Jun 2026",
     description:
-      "A distributed microservices platform designed around asynchronous workflows, resilient message processing, and scalable service-to-service communication.",
-    techStack: ["Go", "Kafka", "DLQ", "CockroachDB", "NGINX Ingress"]
+      "Built a distributed e-commerce platform with CockroachDB transactions and Debezium CDC. Kafka workers used dead-letter queues and scaled from 1 to 10 replicas with KEDA. Team load tests with up to 150 virtual users revealed database contention and transaction serialization failures.",
+    techStack: ["Kubernetes", "Kafka", "KEDA", "CockroachDB", "Debezium"]
   },
   {
     title: "AI City Commander",
+    period: "Aug 2026",
     description:
-      "A cloud-native application deployed with AWS and Terraform, using CloudFront and CloudWatch to improve delivery performance and reduce latency by approximately 50%.",
-    techStack: ["AWS", "Terraform", "CloudFront", "CloudWatch"]
+      "Designed the backend and Terraform-managed AWS infrastructure for a smart-city dashboard. Serving static content through CloudFront bypassed unnecessary Lambda invocations and reduced response latency by about 50% in testing.",
+    techStack: ["AWS", "Terraform", "CloudFront", "Lambda"]
   },
   {
-    title: "TPET Serverless Bulk Email Platform",
+    title: "TPET — AWS Serverless Event Platform",
+    period: "Oct 2025 – Present",
     description:
-      "A production serverless email platform built with AWS and Terraform. Delivered 8,000+ event emails and handled up to 2,139 recipients in a single event.",
+      "Built the RSVP microservice and extended serverless email workflows with the AWS Educate Dev Team. Contributed Terraform changes to a platform that delivered 8,000+ emails, including up to 2,139 recipients for a single event.",
     techStack: ["AWS", "Lambda", "Terraform", "Serverless", "Microservices"],
     githubUrl: "https://github.com/aws-educate-tw/aws-educate-tpet-backend"
   },
@@ -57,10 +60,11 @@ export const projects = [
 ];
 
 export const research = {
-  title: "Kubernetes Configuration Reliability",
+  title: "KubeDepGuard — Kubernetes Dependency Validation",
+  period: "2026 – Present",
   description:
-    "My research examines cross-resource dependencies in Kubernetes and how configuration issues can evade native field validation until they surface in the actual cluster state. I am particularly interested in delayed failure detection, reliability signals, and practical ways to make cloud-native systems safer to operate.",
-  tags: ["Kubernetes", "Distributed Systems", "Reliability", "Cloud Native"]
+    "My master’s thesis checks Kubernetes resource dependencies with an admission webhook that supports enforcement and warning modes. An informer-based runtime monitor detects dependency conflicts after deployment.",
+  tags: ["Go", "Kubernetes", "client-go", "Reliability"]
 };
 
 export const articles: Article[] = [
@@ -265,42 +269,42 @@ export const skills = {
 
 export const experiences = [
   {
-    period: "Apr 2026 - Present",
+    period: "Apr 2026 – Present",
     title: "Software R&D Intern",
     org: "Trend Micro",
     location: "Taipei, Taiwan",
     summary:
-      "Developing SSH and SNMP data collection and parsing modules for network-device OS, firmware, and protocol information. I build normalization and validation logic for vulnerability identification workflows, conduct Kubernetes integration testing, and contribute to Azure infrastructure-as-code and deployment configuration.",
+      "Built SSH collectors for CentOS, Rocky Linux, RHEL, and F5 BIG-IP, and added SNMP support for BIG-IP. Normalized OS, firmware, and version data for vulnerability identification, ran Kubernetes integration tests, and contributed Azure infrastructure as code.",
     type: "work"
   },
   {
-    period: "Sep 2025 - Present",
-    title: "Master, National Chengchi University",
-    org: "Graduate Institute of Computer Science · Expected June 2027",
+    period: "Sep 2025 – Jun 2027 (expected)",
+    title: "National Chengchi University",
+    org: "M.S. in Computer Science",
     location: "Taipei, Taiwan",
     summary:
       "Researching Kubernetes configuration reliability, focusing on cross-resource dependencies and delayed failure detection between native field validation and actual cluster state.",
     type: "education"
   },
   {
-    period: "Oct 2025 - Present",
-    title: "AWS Educate TECH Campus Ambassador · Tech Support Team Lead",
+    title: "AWS Educate Cloud Ambassador · Tech Support Team Lead",
     org: "AWS Educate",
     location: "Taiwan",
     summary:
-      "Leading backend and DevOps technical support, and organizing workshops for 80+ participants with a 4.9/5 satisfaction rating.",
+      "Led technical support and environment setup for an AWS workshop with 80+ participants and a 4.9/5 satisfaction score. Supported backend and DevOps planning for campus cloud education.",
     type: "aws"
   },
   {
-    period: "Mar 2023 - Jan 2024",
-    title: "Backend R&D Intern",
-    org: "Futurenest Inc.",
+    period: "Mar 2023 – Jan 2024",
+    title: "R&D Intern",
+    org: "Futurenest Technology",
     location: "Taipei, Taiwan",
     summary:
-      "Tested AI product accuracy, optimized code for performance, improved ETL pipelines, implemented backend modules, and supported internal tooling.",
+      "Built SQL views and validated records to improve data consistency and simplify backend access. Integrated an AI chatbot with the existing database so users could query system information in natural language.",
     type: "work"
   },
   {
+    period: "Sep 2021 – Jun 2025",
     title: "National Taipei University",
     org: "B.A. in Economics",
     location: "Taiwan",
@@ -310,13 +314,13 @@ export const experiences = [
 
 export const awards = [
   {
-    title: "Taipei Hackathon Semi-Finalist",
-    date: "Apr 2025",
-    summary: "Advanced to the semi-finals"
+    title: "Taipei Hackathon",
+    date: "2025",
+    summary: "Finalist"
   },
   {
     title: "Google Jam",
-    date: "May 2025",
-    summary: "3rd place"
+    date: "2025",
+    summary: "Third place"
   }
 ];

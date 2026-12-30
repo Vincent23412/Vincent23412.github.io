@@ -281,6 +281,12 @@ a {
   margin-bottom: 12px;
 }
 
+.project-period {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+
 .tag-row {
   display: flex;
   flex-wrap: wrap;
@@ -621,26 +627,28 @@ a {
   max-width: 260px;
 }
 
-.timeline-card:nth-child(odd) .timeline-date-col {
-  grid-column: 1;
-  text-align: right;
-  justify-self: end;
-}
+@media (width > 900px) {
+  .timeline-card:nth-child(odd) .timeline-date-col {
+    grid-column: 1;
+    text-align: right;
+    justify-self: end;
+  }
 
-.timeline-card:nth-child(odd) .timeline-content {
-  grid-column: 2;
-  justify-self: start;
-}
+  .timeline-card:nth-child(odd) .timeline-content {
+    grid-column: 2;
+    justify-self: start;
+  }
 
-.timeline-card:nth-child(even) .timeline-date-col {
-  grid-column: 2;
-  text-align: left;
-  justify-self: start;
-}
+  .timeline-card:nth-child(even) .timeline-date-col {
+    grid-column: 2;
+    text-align: left;
+    justify-self: start;
+  }
 
-.timeline-card:nth-child(even) .timeline-content {
-  grid-column: 1;
-  justify-self: end;
+  .timeline-card:nth-child(even) .timeline-content {
+    grid-column: 1;
+    justify-self: end;
+  }
 }
 
 .timeline-title {
@@ -744,9 +752,9 @@ a {
   }
 
   .timeline-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
-    padding-left: 32px;
+    padding-left: 56px;
   }
 
   .timeline-date-col {
