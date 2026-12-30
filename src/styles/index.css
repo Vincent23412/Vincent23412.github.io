@@ -539,15 +539,10 @@ a {
 }
 
 .cert-header img {
-  width: 44px;
-  height: 44px;
-  padding: 6px;
-  border-radius: 12px;
-  background: rgba(35, 77, 115, 0.08);
-}
-
-[data-theme="dark"] .cert-header img {
-  background: rgba(242, 166, 90, 0.12);
+  width: 56px;
+  height: 56px;
+  flex: none;
+  object-fit: contain;
 }
 
 .cert-card h3 {

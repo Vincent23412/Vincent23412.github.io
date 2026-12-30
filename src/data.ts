@@ -1,6 +1,9 @@
 import type { ComponentType } from "react";
 import VpnAwsHybridCloud from "./articles/vpn-aws-hybrid-cloud";
 import VpnNetworkingFundamentals from "./articles/vpn-networking-fundamentals";
+import awsAiPractitionerBadge from "./assets/certifications/aws-certified-ai-practitioner.png";
+import awsCloudPractitionerBadge from "./assets/certifications/aws-certified-cloud-practitioner.png";
+import awsSolutionsArchitectBadge from "./assets/certifications/aws-certified-solutions-architect-associate.png";
 
 type ArticleSection = {
   heading: string;
@@ -175,17 +178,17 @@ export const profile = {
     {
       name: "AWS Certified Solutions Architect – Associate",
       detail: "Designing scalable, highly available, and cost-efficient AWS architectures",
-      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg"
+      icon: awsSolutionsArchitectBadge
     },
     {
       name: "AWS Certified AI Practitioner",
       detail: "Core concepts of AI and ML on AWS",
-      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg"
+      icon: awsAiPractitionerBadge
     },
     {
       name: "AWS Certified Cloud Practitioner",
       detail: "Foundational understanding of AWS services and cloud concepts",
-      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg"
+      icon: awsCloudPractitionerBadge
     }
   ],
   contact: {
