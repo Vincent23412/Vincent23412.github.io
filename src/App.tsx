@@ -236,7 +236,7 @@ function App() {
           <div className="timeline-grid">
             {experiences.map((item) => (
               <article key={item.title} className="timeline-card">
-                <div className="timeline-date-col">{item.period}</div>
+                {item.period && <div className="timeline-date-col">{item.period}</div>}
                 <div className="timeline-icon">{renderTimelineIcon(item.type)}</div>
                 <div className="timeline-content">
                   <h3 className="timeline-title">{item.title}</h3>
@@ -245,7 +245,7 @@ function App() {
                     <LocationIcon />
                     <span>{item.location}</span>
                   </div>
-                  <p className="timeline-summary">{item.summary}</p>
+                  {item.summary && <p className="timeline-summary">{item.summary}</p>}
                 </div>
               </article>
             ))}

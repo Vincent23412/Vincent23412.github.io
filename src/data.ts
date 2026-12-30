@@ -301,13 +301,10 @@ export const experiences = [
     type: "work"
   },
   {
-    period: "Nov 2025 - Present",
-    title: "Mindecho App Team Lead",
-    org: "Mindecho",
+    title: "National Taipei University",
+    org: "Department of Economics",
     location: "Taiwan",
-    summary:
-      "Leading the app team, coordinating development, and driving feature delivery.",
-    type: "work"
+    type: "education"
   }
 ];
 
