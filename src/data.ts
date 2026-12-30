@@ -302,7 +302,7 @@ export const experiences = [
   },
   {
     title: "National Taipei University",
-    org: "Department of Economics",
+    org: "B.A. in Economics",
     location: "Taiwan",
     type: "education"
   }
