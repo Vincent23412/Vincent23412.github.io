@@ -1,3 +1,7 @@
+import type { ComponentType } from "react";
+import VpnAwsHybridCloud from "./articles/vpn-aws-hybrid-cloud";
+import VpnNetworkingFundamentals from "./articles/vpn-networking-fundamentals";
+
 type ArticleSection = {
   heading: string;
   paragraphs: string[];
@@ -9,7 +13,8 @@ type Article = {
   description: string;
   date: string;
   tags: string[];
-  content: ArticleSection[];
+  mediumUrl?: string;
+  content: ArticleSection[] | ComponentType;
 };
 
 export const projects = [
@@ -56,6 +61,24 @@ export const research = {
 };
 
 export const articles: Article[] = [
+  {
+    slug: "vpn-networking-fundamentals",
+    title: "從封包到混合雲（上）：VPN 到底是怎麼運作的？",
+    description: "VPN 基礎、封裝、加密、網路架構與通訊協定",
+    date: "Dec 2026",
+    tags: ["VPN", "IPsec", "Networking", "TCP/IP"],
+    mediumUrl: "https://medium.com/@asd1111zxcv/vpn-networking-fundamentals-0440830f436d",
+    content: VpnNetworkingFundamentals
+  },
+  {
+    slug: "vpn-aws-hybrid-cloud",
+    title: "從封包到混合雲（下）：VPN 與 AWS 網路架構",
+    description: "Hybrid Cloud、AWS Site-to-Site VPN、Client VPN 與 Transit Gateway",
+    date: "Dec 2026",
+    tags: ["VPN", "AWS", "Hybrid Cloud", "Cloud Computing"],
+    mediumUrl: "https://medium.com/@asd1111zxcv/vpn-aws-hybrid-cloud-c8cd0c81b59b",
+    content: VpnAwsHybridCloud
+  },
   {
     slug: "scrum-612-lambda-secret-management",
     title: "[SCRUM-612] 改善 Lambda Secret 管理機制，避免直接注入到環境變數",

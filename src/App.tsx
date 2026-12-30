@@ -88,7 +88,9 @@ function renderTimelineIcon(type: string) {
 function App() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [typedSubtitle, setTypedSubtitle] = useState("");
-  const [selectedArticleSlug, setSelectedArticleSlug] = useState<string | null>(null);
+  const [selectedArticleSlug, setSelectedArticleSlug] = useState(() =>
+    new URLSearchParams(window.location.search).get("article")
+  );
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -101,10 +103,15 @@ function App() {
       setSelectedArticleSlug(slug);
     };
 
-    syncArticleFromQuery();
     window.addEventListener("popstate", syncArticleFromQuery);
     return () => window.removeEventListener("popstate", syncArticleFromQuery);
   }, []);
+
+  useEffect(() => {
+    if (window.location.hash === "#articles") {
+      document.getElementById("articles")?.scrollIntoView({ behavior: "instant" });
+    }
+  }, [selectedArticleSlug]);
 
   useEffect(() => {
     const elements = document.querySelectorAll(".reveal");
@@ -133,6 +140,7 @@ function App() {
     () => articles.find((article) => article.slug === selectedArticleSlug) ?? null,
     [selectedArticleSlug]
   );
+  const ArticleContent = selectedArticle?.content;
 
   useEffect(() => {
     let index = 0;
@@ -152,14 +160,12 @@ function App() {
     const nextUrl = `${window.location.pathname}?${params.toString()}#articles`;
     window.history.pushState({}, "", nextUrl);
     setSelectedArticleSlug(slug);
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const closeArticle = () => {
     const nextUrl = `${window.location.pathname}#articles`;
     window.history.pushState({}, "", nextUrl);
     setSelectedArticleSlug(null);
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
@@ -260,6 +266,12 @@ function App() {
                 <span>{selectedArticle.date}</span>
               </div>
               <h3>{selectedArticle.title}</h3>
+              {selectedArticle.mediumUrl && (
+                <>
+                  <p className="article-subtitle">{selectedArticle.description}</p>
+                  <a className="article-source" href={selectedArticle.mediumUrl}>Medium 原文</a>
+                </>
+              )}
               <div className="tag-row">
                 {selectedArticle.tags.map((tag) => (
                   <span key={tag} className="tag">
@@ -268,7 +280,7 @@ function App() {
                 ))}
               </div>
               <div className="article-detail-content">
-                {selectedArticle.content.map((section) => (
+                {typeof ArticleContent === "function" ? <ArticleContent /> : ArticleContent?.map((section) => (
                   <section key={section.heading} className="article-section">
                     <h4>{section.heading}</h4>
                     {section.paragraphs.map((paragraph) => (
